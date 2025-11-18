@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico de Plantas - AgroTech</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <h1>AgroTech Diagnóstico</h1>
+                </div>
+                <p class="tagline">Identifica y soluciona problemas en tus plantas con inteligencia artificial</p>
+            </div>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-section="diagnosis">
+                <i class="fas fa-camera"></i>
+                Diagnóstico
+            </button>
+            <button class="nav-btn" data-section="guide">
+                <i class="fas fa-book"></i>
+                Guía de Enfermedades
+            </button>
+            <button class="nav-btn" data-section="solutions">
+                <i class="fas fa-seedling"></i>
+                Soluciones
+            </button>
+        </nav>
+
+        <main>
+            <!-- Sección de Diagnóstico -->
+            <section id="diagnosis" class="section active">
+                <div class="diagnosis-container">
+                    <div class="camera-section">
+                        <h2><i class="fas fa-camera"></i> Toma una Foto de tu Planta</h2>
+                        
+                        <div class="plant-type-selector">
+                            <label for="plant-type">Tipo de Planta:</label>
+                            <select id="plant-type">
+                                <option value="general">Planta General</option>
+                                <option value="tomato">Tomate</option>
+                                <option value="pepper">Pimiento</option>
+                                <option value="lettuce">Lechuga</option>
+                                <option value="rose">Rosa</option>
+                                <option value="cactus">Cactus</option>
+                                <option value="herb">Hierbas</option>
+                            </select>
+                        </div>
+
+                        <div class="problem-type-selector">
+                            <label>Área del Problema:</label>
+                            <div class="problem-buttons">
+                                <button class="problem-btn active" data-problem="leaves">
+                                    <i class="fas fa-leaf"></i> Hojas
+                                </button>
+                                <button class="problem-btn" data-problem="stem">
+                                    <i class="fas fa-tree"></i> Tallo
+                                </button>
+                                <button class="problem-btn" data-problem="fruits">
+                                    <i class="fas fa-apple-alt"></i> Frutos
+                                </button>
+                                <button class="problem-btn" data-problem="roots">
+                                    <i class="fas fa-seedling"></i> Raíces
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="camera-interface">
+                            <div class="video-container">
+                                <video id="video" autoplay playsinline></video>
+                                <canvas id="canvas" style="display: none;"></canvas>
+                                <div id="camera-overlay" class="camera-overlay">
+                                    <div class="overlay-text">Encuadra la parte afectada de la planta</div>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-controls">
+                                <button id="start-camera" class="btn btn-primary">
+                                    <i class="fas fa-camera"></i> Activar Cámara
+                                </button>
+                                <button id="take-photo" class="btn btn-secondary" disabled>
+                                    <i class="fas fa-camera-retro"></i> Capturar Diagnóstico
+                                </button>
+                                <button id="stop-camera" class="btn btn-danger" disabled>
+                                    <i class="fas fa-stop"></i> Detener Cámara
+                                </button>
+                                <button id="upload-photo" class="btn btn-info">
+                                    <i class="fas fa-upload"></i> Subir Foto
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-section">
+                        <h2><i class="fas fa-diagnoses"></i> Resultados del Diagnóstico</h2>
+                        <div id="diagnosis-results" class="diagnosis-results">
+                            <div class="placeholder-message">
+                                <i class="fas fa-search"></i>
+                                <p>Toma una foto para analizar los problemas de tu planta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Guía de Enfermedades -->
+            <section id="guide" class="section">
+                <div class="guide-container">
+                    <h2><i class="fas fa-book-medical"></i> Guía de Enfermedades Comunes</h2>
+                    <div id="disease-guide" class="disease-grid">
+                        <!-- Se llena dinámicamente con JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Soluciones -->
+            <section id="solutions" class="section">
+                <div class="solutions-container">
+                    <h2><i class="fas fa-lightbulb"></i> Soluciones y Tratamientos</h2>
+                    <div class="solutions-content">
+                        <div class="prevention-tips">
+                            <h3>Prevención de Problemas</h3>
+                            <div class="tips-grid">
+                                <div class="tip-card">
+                                    <i class="fas fa-tint"></i>
+                                    <h4>Riego Adecuado</h4>
+                                    <p>Mantén un equilibrio en el riego - ni demasiado ni muy poco. Revisa la humedad del suelo regularmente.</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-sun"></i>
+                                    <h4>Luz Solar</h4>
+                                    <p>Proporciona la cantidad correcta de luz para cada tipo de planta. Observa las hojas para detectar señales.</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-flask"></i>
+                                    <h4>Nutrientes</h4>
+                                    <p>Usa fertilizantes balanceados según las necesidades específicas de cada planta.</p>
+                                </div>
+                                <div class="tip-card">
+                                    <i class="fas fa-wind"></i>
+                                    <h4>Ventilación</h4>
+                                    <p>Mantén buena circulación de aire para prevenir enfermedades fúngicas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="treatment-guide" class="treatment-guide">
+                            <!-- Los tratamientos se cargarán aquí dinámicamente -->
+                        </div>
+
+                        <!-- Historial de Diagnósticos -->
+                        <div class="diagnosis-history-section">
+                            <h3><i class="fas fa-history"></i> Tus Diagnósticos Anteriores</h3>
+                            <div class="diagnosis-history">
+                                <!-- El historial se cargará aquí dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2024 AgroTech Diagnóstico. Desarrollado para el cuidado de plantas.</p>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-info-circle"></i> Acerca de</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contacto</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para mostrar foto capturada -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Confirmar Foto para Diagnóstico</h3>
+            <img id="modal-photo" src="" alt="Foto capturada">
+            <div class="modal-actions">
+                <button id="confirm-diagnosis" class="btn btn-primary">Analizar Foto</button>
+                <button id="retake-photo" class="btn btn-secondary">Tomar Otra Foto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "problems": {
+    "leaves": [
+      {
+        "name": "Manchas Fúngicas",
+        "symptoms": ["Manchas circulares", "Amarillamiento", "Caída de hojas"],
+        "causes": ["Exceso de humedad", "Mala circulación de aire"],
+        "solutions": ["Fungicida orgánico", "Mejorar ventilación", "Controlar riego"]
+      },
+      {
+        "name": "Deficiencia de Nutrientes",
+        "symptoms": ["Amarillamiento", "Crecimiento lento", "Hojas pequeñas"],
+        "causes": ["Suelo pobre", "pH inadecuado", "Falta de fertilizante"],
+        "solutions": ["Fertilizante balanceado", "Ajustar pH", "Abono orgánico"]
+      }
+    ],
+    "fruits": [
+      {
+        "name": "Podredumbre del Fruto",
+        "symptoms": ["Manchas acuosas", "Ablandamiento", "Mal olor"],
+        "causes": ["Exceso de humedad", "Daño mecánico", "Insectos"],
+        "solutions": ["Eliminar frutos afectados", "Aplicar calcio", "Controlar plagas"]
+      }
+    ]
+  }
+}
